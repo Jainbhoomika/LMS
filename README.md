@@ -149,13 +149,13 @@ http://localhost/LMS
 ## 📸 Screenshots
 
 * Login Page
-![Login page image](../screenshots/image.png)
+![Login page image](login-page.png)
 * Dashboard
-![Dashboard image](../screenshots/image-1.png)
+![Dashboard image](dashboard.png)
 * Books List
-![Books list image](../screenshots/image-2.png)
+![Books list image](books-list.png)
 * Add Book Page
-![Add book page](../screenshots/image-3.png)
+![Add book page](add-book.png)
 ---
 
 ## 🔮 Future Enhancements
