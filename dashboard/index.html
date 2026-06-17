@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Library Management System</title>
+        <link rel="stylesheet" href="../assets/style.css">
+    </head>
+    <body>
+        <h1>Welcome to Library Management System</h1>
+        <div class="dashboard-grid">
+            <div class="dash-card">
+                <h3>Total Books</h3>
+                <p><?php echo $total_books ?></p>
+            </div>
+            <div class="dash-card">
+                <h3>Members</h3>
+                <p><?php echo $total_members ?></p>
+            </div>
+            <div class="dash-card">
+                <h3>Active Borrow Records</h3>
+                <p><?php echo $total_borrows ?></p>
+            </div>
+        </div>
+        <a href="../books/list_books.php" class="btn">View Books</a>  
+    </body>
+</html>
