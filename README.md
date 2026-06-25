@@ -1,49 +1,57 @@
 # 📚 Library Management System (LMS)
 
-A simple web-based Library Management System developed using **PHP, MySQL, HTML, and CSS**. The application helps librarians manage books, members, and borrowing records through an easy-to-use interface.
+A web-based Library Management System developed using PHP and MySQL to simplify library operations such as managing books, issuing books to members, and tracking inventory.
 
 ---
 
 ## 🚀 Features
 
-### 🔐 Authentication
+### Authentication
 
-* Admin Login
-* Session-based Authentication
-* Protected Routes
-* Logout Functionality
+* Secure login system
+* Session-based authentication
+* Protected routes and pages
 
-### 📖 Books Management
+### Book Management
 
-* Add New Books
-* View All Books
-* Delete Books
-* ISBN Duplicate Validation
-* Automatic Available Copies Tracking
+* Add new books
+* View all books
+* Delete books
+* ISBN uniqueness validation
+* Automatic available copies management
 
-### 📊 Dashboard
+### Borrow Cart
 
-* Total Books Count
-* Total Members Count
-* Total Active Borrow Records
+* Add books to borrow cart
+* Remove books from cart
+* Clear cart
+* Prevent duplicate book additions
+* Out-of-stock validation
 
-### 🗄️ Database Management
+### Book Issuance
 
-* Relational Database Design
-* Foreign Key Constraints
-* Seed Data Support
-* Migration-Based Setup
+* Select member for borrowing
+* Generate borrow records
+* Automatic due date calculation
+* Update available copies upon issuance
+
+### Receipt Generation
+
+* Display member details
+* Display issued books
+* Borrow date and due date
+* Printable receipt
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Layer    | Technology     |
-| -------- | -------------- |
-| Frontend | HTML, CSS      |
-| Backend  | PHP            |
-| Database | MySQL          |
-| Server   | Apache (XAMPP) |
+* PHP
+* MySQL
+* HTML5
+* CSS3
+* JavaScript
+* XAMPP
 
 ---
 
@@ -54,81 +62,77 @@ LMS/
 │
 ├── auth/
 ├── books/
+├── borrow/
 ├── config/
-├── services/
-├── migrations/
-├── assets/
-│   └── css/
 ├── dashboard/
+├── members/
+├── services/
+├── views/
+├── assets/
+│   ├── css/
+│   └── js/
 └── README.md
 ```
 
 ---
 
-## 🗃️ Database Tables
+## 🏗️ Architecture
 
-### Users
+The project follows a service-oriented structure:
 
-Stores administrator login credentials and roles.
+* BookServices.php
+* MemberServices.php
+* BorrowServices.php
+* CartServices.php
 
-### Books
-
-Stores book information including title, author, ISBN, publisher, publication year, and available copies.
-
-### Members
-
-Stores member details such as name, gender, and contact information.
-
-### Borrow Records
-
-Tracks issued books, due dates, return dates, and borrowing status.
+Business logic is separated from presentation logic to improve maintainability and code reusability.
 
 ---
 
-## ⚙️ Installation
-
-### 1. Clone the Repository
-
-```bash
-git clone <repository-url>
-```
-
-### 2. Move Project
-
-Copy the project folder into:
+## 🔄 Borrow Workflow
 
 ```text
-xampp/htdocs/
+View Books
+    ↓
+Add To Cart
+    ↓
+Borrow Cart
+    ↓
+Select Member
+    ↓
+Issue Books
+    ↓
+Create Borrow Records
+    ↓
+Update Inventory
+    ↓
+Generate Receipt
 ```
 
-### 3. Start Services
+---
 
-Open XAMPP and start:
+## 📊 Database Tables
 
-* Apache
-* MySQL
+* users
+* books
+* members
+* borrow_records
 
-### 4. Create Database
+---
 
-```sql
-CREATE DATABASE lms;
-```
+## ▶️ Setup Instructions
 
-### 5. Run Migrations
+1. Clone or download the project.
+2. Place the project inside the XAMPP `htdocs` folder.
+3. Start Apache and MySQL from XAMPP.
+4. Import the database into phpMyAdmin.
+5. Update database credentials in:
 
-Execute all SQL migration files located in the `migrations` folder.
-
-### 6. Configure Database
-
-Update the database credentials inside:
-
-```text
+```php
 config/database.php
 ```
 
-### 7. Launch Application
-
-Open your browser and visit:
+6. Open the application:
 
 ```text
 http://localhost/LMS
@@ -136,43 +140,39 @@ http://localhost/LMS
 
 ---
 
-## ✅ Validations Implemented
-
-* Required Field Validation
-* ISBN Duplicate Check
-* Publication Year Validation
-* Minimum Copies Validation
-* Session Authentication Checks
-
----
-
 ## 📸 Screenshots
-
 * Login Page
-![Login page image](login-page.png)
+![Login Page](screenshots/login-page.png)
 * Dashboard
-![Dashboard image](dashboard.png)
+![Dashboard](screenshots/dashboard.png)
 * Books List
-![Books list image](books-list.png)
-* Add Book Page
-![Add book page](add-book.png)
+![Books List](screenshots/books-list.png)
+* Add Book Form
+![Add Book](screenshots/add-book.png)
+* Borrow Cart
+![Borrow Cart](screenshots/borrow-cart.png)
+* Issue Books Workflow
+![Issue Books](screenshots/member-selection.png)
+* Borrow Receipt
+![Borrow Receipt](screenshots/borrow-receipt.png)
+
 ---
 
 ## 🔮 Future Enhancements
 
-* Edit Book Feature
-* Member Management Module
-* Borrow & Return Module
-* Search and Filters
-* Pagination
-* Password Hashing
-* Role-Based Access Control
-* REST API Support
+* Book return functionality
+* Fine calculation
+* Search and filtering
+* Role-based access control
+* Email notifications
+* Analytics dashboard
+* REST API integration
+* Barcode/QR code support
 
 ---
 
 ## 👩‍💻 Author
 
-**Bhoomika Jain**
+Bhoomika Jain
 
-Built as part of an internship assignment to demonstrate full-stack development concepts including database design, backend development, authentication, CRUD operations, and project structuring.
+Library Management System developed as a learning project to gain hands-on experience in PHP, MySQL, web development, and software architecture.

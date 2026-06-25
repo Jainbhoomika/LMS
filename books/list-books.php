@@ -20,7 +20,30 @@ $books = getAllBooks($conn);
 </head>
 <body>
 <h1>Books</h1>
+<?php if (isset($_SESSION['error'])): ?>
+    <div class="error-message">
+        <?= $_SESSION['error']; ?>
+    </div>
+    <?php unset($_SESSION['error']); ?>
+<?php endif; ?>
+
+<?php if (isset($_SESSION['cart-success'])): ?>
+    <div class="success-message">
+        <?= $_SESSION['cart-success']; ?>
+    </div>
+    <?php unset($_SESSION['cart-success']); ?>
+<?php endif; ?>
 <a href="../books/add-book.php" class='btn'>Add Book</a>
+<?php
+if (
+    isset($_SESSION['cart']) &&
+    !empty($_SESSION['cart'])
+):
+?>
+    <a class="btn btn-success" href="../borrow/borrow-cart.php">
+        View Borrow Cart (<?= count($_SESSION['cart']) ?>)
+    </a>
+<?php endif; ?>
 
 <?php if (empty($books)): ?>
 
@@ -51,8 +74,11 @@ $books = getAllBooks($conn);
                         onclick="return confirm('Are you sure you want to delete this book?')"
                         class='btn delete-btn'>
                         Delete
-                        </a>
-                </td>   
+                    </a>
+                    <a class="btn" href="../cart/add-to-cart.php?id=<?= $book['book_id'] ?>">
+                        Add To Cart
+                    </a>   
+                </td>  
             </tr>
         <?php endforeach; ?>
     </table>

@@ -62,4 +62,18 @@ function test_input($data) {
     $data = htmlspecialchars($data);
     return $data;
         }
+
+function updateAvailableCopies($conn, $bookId)
+{
+    $sql = "
+        UPDATE books
+        SET avl_copies = avl_copies - 1
+        WHERE book_id = ?
+    ";
+
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param('i', $bookId);
+
+    return $stmt->execute();
+}
 ?>
